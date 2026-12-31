@@ -1,31 +1,61 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
+<html lang="de"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KI-Assistent</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#eef4ff;color:#111827;display:flex}
-aside{width:230px;background:white;min-height:100vh;padding:24px}
-.logo{font-size:25px;font-weight:bold;color:#2563eb}
-.logo small{display:block;font-size:13px;color:#6b7280;font-weight:normal;margin:5px 0 28px}
-aside button{display:block;width:100%;text-align:left;padding:14px;border:0;border-radius:12px;background:white;font-size:16px;cursor:pointer;margin:5px 0}
-aside button.active{background:#2563eb;color:white}
-main{flex:1;padding:26px}
-.top{display:flex;justify-content:space-between;align-items:center}
-h1{margin:0;font-size:32px}.sub{color:#6b7280}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px;margin:22px 0}
-.card,.box{background:white;border-radius:20px;padding:20px;box-shadow:0 5px 20px #0001}
-.icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px}
-.b{background:#dbeafe}.g{background:#dcfce7}.p{background:#f3e8ff}.o{background:#ffedd5}
-.num{font-size:31px;font-weight:bold;margin-top:10px}
-.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
-.bars{display:flex;align-items:end;gap:12px;height:180px;margin-top:20px}
-.bar{flex:1;background:#2563eb;border-radius:10px 10px 0 0}
-.msg{background:#f3f4f6;padding:12px;border-radius:15px;margin:10px 0;max-width:88%}
-.me{background:#2563eb;color:white;margin-left:auto}
-input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
-.btn{background:#2563eb;color:white;border:0;padding:14px 20px;border-radius:12px;font-size:16px;cursor:pointer;margin-top:10px}
-.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #eee}
+body{font-family:Arial;margin:0;background:#eef4ff;color:#111}
+header{background:#2563eb;color:white;padding:20px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:white}
+nav button{border:0;padding:11px 16px;border-radius:20px;background:#e5e7eb;white-space:nowrap}
+nav button.on{background:#2563eb;color:white}
+main{padding:16px;max-width:900px;margin:auto}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card,.box{background:white;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 4px 15px #0001}
+.num{font-size:30px;font-weight:bold;color:#2563eb}
+.btn{background:#2563eb;color:white;border:0;padding:13px 20px;border-radius:11px;font-size:16px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:11px;box-sizing:border-box;margin:8px 0}
+.msg{background:#f3f4f6;padding:11px;border-radius:13px;margin:8px 0}
+.me{background:#2563eb;color:white;text-align:right}
 .page{display:none}.show{display:block}
-@media(max-width:750
+.bars{display:flex;align-items:end;gap:8px;height:130px}
+.bar{flex:1;background:#2563eb;border-radius:8px 8px 0 0}
+</style></head><body>
+<header><h1>🤖 KI-Assistent</h1><p>für kleine Unternehmen</p></header>
+<nav>
+<button class="on" onclick="go('home',this)">🏠 Übersicht</button>
+<button onclick="go('chatp',this)">💬 Chats</button>
+<button onclick="go('term',this)">📅 Termine</button>
+<button onclick="go('set',this)">⚙️ Einstellungen</button>
+</nav>
+<main>
+<section id="home" class="page show">
+<h2>Guten Morgen! 👋</h2>
+<div class="cards">
+<div class="card">💬<div class="num">1.248</div>Nachrichten</div>
+<div class="card">👥<div class="num">342</div>Kunden</div>
+<div class="card">📅<div class="num">89</div>Termine</div>
+<div class="card">⭐<div class="num">4,9</div>Bewertung</div>
+</div>
+<div class="box"><h3>Nachrichten diese Woche</h3>
+<div class="bars">
+<div class="bar" style="height:45%"></div><div class="bar" style="height:70%"></div>
+<div class="bar" style="height:55%"></div><div class="bar" style="height:90%"></div>
+<div class="bar" style="height:65%"></div><div class="bar" style="height:100%"></div>
+</div></div>
+<div class="box"><h3>💬 Live-Chat</h3>
+<div id="chat"><div class="msg">Hallo! Wie kann ich helfen?</div></div>
+<input id="t" placeholder="Nachricht schreiben...">
+<button class="btn" onclick="send()">Senden</button>
+<button class="btn" onclick="demo()">Demo testen</button>
+</div></section>
+<section id="chatp" class="page"><div class="box"><h2>💬 Chats</h2><p>Anna: Hallo!</p><p>Max: Danke!</p><button class="btn" onclick="alert('Chat geöffnet')">Chat öffnen</button></div></section>
+<section id="term" class="page"><div class="box"><h2>📅 Termine</h2><p>Heute 10:00 Beratung</p><button class="btn" onclick="alert('Termin gebucht ✅')">Termin buchen</button></div></section>
+<section id="set" class="page"><div class="box"><h2>⚙️ Einstellungen</h2><button class="btn" id="tg" onclick="tg()">Antworten: An ✅</button></div></section>
+</main>
+<script>
+function go(id,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function send(){let t=document.getElementById('t');if(!t.value)return;let c=document.getElementById('chat');c.innerHTML+='<div class="msg me">'+t.value+'</div>';let a='Danke! Wir melden uns gleich 😊';if(t.value.toLowerCase().includes('preis'))a='Preise ab 49 Euro im Monat.';c.innerHTML+='<div class="msg">'+a+'</div>';t.value=''}
+function demo(){document.getElementById('t').value='Was ist der Preis?';send()}
+function tg(){let b=document.getElementById('tg');b.textContent=b.textContent.includes('An')?'Antworten: Aus ❌':'Antworten: An ✅'}
+</script></body></html>
