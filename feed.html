@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI Videos</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#fff}
+.feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory}
+.video{height:100dvh;scroll-snap-align:start;position:relative}
+video{width:100%;height:100%;object-fit:cover}
+.top{position:fixed;top:15px;left:0;right:0;text-align:center;z-index:5;font-weight:bold}
+.top span{margin:0 10px;opacity:.7}.top .on{opacity:1;border-bottom:3px solid #fff}
+.info{position:absolute;bottom:85px;right:15px;left:80px;z-index:4;text-shadow:0 1px 5px #000}
+.info h3{margin-bottom:8px}
+.actions{position:absolute;bottom:90px;left:12px;z-index:4;text-align:center}
+.actions button{display:block;width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:25px;margin-top:14px}
+.actions small{display:block;margin-top:3px}
+.nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:#000;display:flex;justify-content:space-around;align-items:center;z-index:6;font-size:22px}
+.nav small{display:block;font-size:11px;text-align:center}
+.plus{background:#fff;color:#000;border-radius:10px;padding:2px 14px;font-size:28px}
+</style>
+</head>
+<body>
+<div class="top"><span>أتابعهم</span><span class="on">لك</span><span>🔍</span></div>
+<div class="feed" id="feed"></div>
+<div class="nav">
+<div>🏠<small>الرئيسية</small></div>
+<div>🧭<small>اكتشف</small></div>
+<div class="plus">+</div>
+<div>💬<small>الرسائل</small></div>
+<div>👤<small>حسابي</small></div>
+</div>
+<script>
+const data=[
+["https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4","@ki.assistent","أول فيديو في موقعنا 🔥"],
+["https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4","@ki.assistent","واش رايكم في التصميم؟"],
+["https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4","@ki.assistent","اسحب لفوق للفيديو اللي بعدو"]
+];
+feed.innerHTML=data.map(d=>`
+<section class="video">
+<video src="${d[0]}" loop playsinline onclick="this.paused?this.play():this.pause()"></video>
+<div class="info"><h3>${d[1]}</h3><p>${d[2]}</p><p>🎵 صوت أصلي</p></div>
+<div class="actions">
+<button onclick="this.textContent=this.textContent=='❤️'?'🤍':'❤️'">🤍</button><small>إعجاب</small>
+<button onclick="alert('التعليقات جاية في الخطوة الجاية')">💬</button><small>تعليق</small>
+<button onclick="navigator.share?navigator.share({url:location.href}):alert('انسخي رابط الصفحة')">↗️</button><small>مشاركة</small>
+</div>
+</section>`).join("");
+const io=new IntersectionObserver(e=>e.forEach(x=>{
+const v=x.target.querySelector("video");
+x.isIntersecting?v.play().catch(()=>{}):v.pause();
+}),{threshold:.7});
+document.querySelectorAll(".video").forEach(v=>io.observe(v));
+</script>
+</body>
+</html>
