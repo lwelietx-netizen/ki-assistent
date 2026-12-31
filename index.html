@@ -3,23 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KI-Assistent für kleine Unternehmen</title>
+<title>KI-Assistent</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;padding:40px 20px;background:#f4f6fb;color:#172033;text-align:center}
-h1{font-size:34px}
-p{font-size:18px;line-height:1.6;max-width:600px;margin:20px auto}
-.box{background:white;padding:25px;border-radius:16px;max-width:600px;margin:25px auto;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-button{background:#2563eb;color:white;border:0;padding:14px 24px;border-radius:10px;font-size:17px}
-</style>
-</head>
-<body>
-<h1>KI-Assistent für kleine Unternehmen</h1>
-<p>Ich helfe kleinen Unternehmen, Kundenanfragen schneller zu beantworten und Zeit zu sparen.</p>
-<div class="box">
-<h2>Was der Assistent kann</h2>
-<p>Antworten auf häufige Fragen<br>Terminwünsche aufnehmen<br>Nachrichten freundlich formulieren</p>
-<button>Demo testen</button>
-</div>
-</body>
-</html>
- 
+*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#eef4ff;color:#111827;display:flex}
+aside{width:230px;background:white;min-height:100vh;padding:24px}
+.logo{font-size:25px;font-weight:bold;color:#2563eb}
+.logo small{display:block;font-size:13px;color:#6b7280;font-weight:normal;margin:5px 0 28px}
+aside button{display:block;width:100%;text-align:left;padding:14px;border:0;border-radius:12px;background:white;font-size:16px;cursor:pointer;margin:5px 0}
+aside button.active{background:#2563eb;color:white}
+main{flex:1;padding:26px}
+.top{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:32px}.sub{color:#6b7280}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px;margin:22px 0}
+.card,.box{background:white;border-radius:20px;padding:20px;box-shadow:0 5px 20px #0001}
+.icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px}
+.b{background:#dbeafe}.g{background:#dcfce7}.p{background:#f3e8ff}.o{background:#ffedd5}
+.num{font-size:31px;font-weight:bold;margin-top:10px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.bars{display:flex;align-items:end;gap:12px;height:180px;margin-top:20px}
+.bar{flex:1;background:#2563eb;border-radius:10px 10px 0 0}
+.msg{background:#f3f4f6;padding:12px;border-radius:15px;margin:10px 0;max-width:88%}
+.me{background:#2563eb;color:white;margin-left:auto}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+.btn{background:#2563eb;color:white;border:0;padding:14px 20px;border-radius:12px;font-size:16px;cursor:pointer;margin-top:10px}
+.row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #eee}
+.page{display:none}.show{display:block}
+@media(max-width:750
